@@ -1,0 +1,83 @@
+<html>
+    <title>
+        Document
+    </title>  
+    <link rel="stylesheet" href="style.css">  
+    <body>
+        <div style="display: flex; align-items: center;">
+            <div>LOGO</div>
+            <input type="text" placeholder="Search" style="margin-right: 100px; margin-left: 10px;">
+            <div style="margin-left: auto;">    
+                <a href="/" style="padding-right: 20px;">About Us</a>
+                <a href="/" style="padding-right: 20px;">Contact</a>
+                <a href="/" style="padding-right: 20px;">Sign Up</a>
+                <a href="/" style="padding-right: 20px;">Login</a>
+            </div>
+        </div>
+
+        <br/>
+
+        <div style="margin-top: 50px; display: flex; justify-content: space-between;">
+            <div id= "totalItems">Total Items: 5</div>
+
+            <div id="item1" class="item">
+                <img src="https://www.paperandtea.com/cdn/shop/articles/Apfel_7ebe153a-a4ac-473a-9217-658894dfc968.jpg?v=1765535477&width=1500" width="200" height="200"></img>
+                Name1
+                Price
+                <button onclick="addToCart('item1')">+</button>
+            </div>
+
+            <div id="item2" class="item">
+                <img src="https://www.paperandtea.com/cdn/shop/articles/Apfel_7ebe153a-a4ac-473a-9217-658894dfc968.jpg?v=1765535477&width=1500" width="200" height="200"></img>
+                Name2
+                Price
+                <button onclick="addToCart('item2')">+</button>
+            </div>
+
+            <div id="item3" class="item">
+                <img src="https://www.paperandtea.com/cdn/shop/articles/Apfel_7ebe153a-a4ac-473a-9217-658894dfc968.jpg?v=1765535477&width=1500" width="200" height="200"></img>
+                Name3
+                Price
+                <button onclick="addToCart('item3')">+</button>
+            </div>
+
+            <div id="item4" class="item">
+                <img src="https://www.paperandtea.com/cdn/shop/articles/Apfel_7ebe153a-a4ac-473a-9217-658894dfc968.jpg?v=1765535477&width=1500" width="200" height="200"></img>
+                Name4
+                Price
+                <button onclick="addToCart('item4')">+</button>
+            </div>
+
+            <div id="item5" class="item">
+                <img src="https://www.paperandtea.com/cdn/shop/articles/Apfel_7ebe153a-a4ac-473a-9217-658894dfc968.jpg?v=1765535477&width=1500" width="200" height="200"></img>
+                Name5
+                Price
+                <button onclick="addToCart('item5')">+</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column;">
+                <div id="addedItems">Added items: 0 </div>
+                <div>Item List: Name, Price</div>
+                <div>Total: Price</div>
+            </div>
+            
+        </div>
+    </body>
+
+    <script>
+        function addToCart(itemId) {
+            const total = document.getElementById("totalItems");
+            if(total.innerHTML.split(": ")[1] === "0") {
+                alert("No more items available");
+                return;
+            }
+            total.innerHTML = "Total Items: " + (parseInt(total.innerHTML.split(": ")[1]) - 1);
+            const added = document.getElementById("addedItems");
+            added.innerHTML = "Added items: " + (parseInt(added.innerHTML.split(": ")[1]) + 1);
+            const item = document.getElementById(itemId);
+            const divEl = document.createElement("div");
+            const name = document.createElement("span");
+            const price = document.createElement("span");
+        }
+    </script>
+</html>
